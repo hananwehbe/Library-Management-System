@@ -1,0 +1,14 @@
+﻿@model LibraryExercise.Models.Book
+@{
+	ViewData["Title"] = "Delete Book";
+}
+
+<h3> Are you sure you want to delete this book????</h3>
+
+<p>@Model.Title</p>
+<p>@Model.IsAvailable</p>
+
+<form asp-action="DeleteBook" method="post">
+	<input type="hidden" asp-for="Id" />
+	<input type="submit" class="btn btn-danger" value="Delete" />
+</form>

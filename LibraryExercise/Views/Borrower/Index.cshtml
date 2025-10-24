@@ -1,0 +1,40 @@
+﻿@model List<LibraryExercise.Models.BorrowerViewModel>
+@{
+	ViewData["Title"] = "get books";
+}
+
+<section>
+	<h3>Borrowers Table</h3>
+
+	<div class="mb-3">
+		<a asp-controller="Borrower" asp-action="AddBorrower" class="btn btn-success">
+			Add Borrower
+		</a>
+	</div>
+	<table class="BorrowersTable">
+		<thead>
+			<tr>
+				<th>Borrower ID</th>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Borrowed Books</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var borrower in Model)
+			{
+				<tr>
+					<td>@borrower.Id</td>
+					<td>@borrower.Name</td>
+					<td>@borrower.Email</td>
+					<td>@string.Join("," , @borrower.BooksNames) </td>
+
+					<td><a asp-action="EditBorrower" asp-route-id="@borrower.Id">Edit</a></td>
+					<td><a asp-action="DeleteBorrower" asp-route-id="@borrower.Id">Delete</a></td>
+				</tr>
+			}
+			
+		</tbody>
+	</table>
+</section>
+

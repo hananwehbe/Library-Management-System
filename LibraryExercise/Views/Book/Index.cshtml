@@ -1,0 +1,41 @@
+﻿@model List<LibraryExercise.Models.BookViewModel>
+@{
+	ViewData["Title"] = "get books";
+}
+
+<section>
+	<h3>Books Table</h3>
+
+	<div class="mb-3">
+		<a asp-controller="Book" asp-action="AddBook" class="btn btn-success">
+			Add Book
+		</a>
+	</div>
+
+	<table class="BooksTable">
+		<thead>
+			<tr>
+				<th>Book ID</th>
+				<th>Title</th>
+				<th>Status</th>
+				<th>Year</th>
+				<th>Book's Author</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var book in Model)
+			{
+				<tr>
+					<td>@book.Id</td>
+					<td>@book.Title</td>
+					<td>@(book.IsAvailable ? "Available" : "Borrowed")</td>
+					<td>@book.Year</td>
+					<td>@book.AuthorName</td>
+					<td><a asp-controller="Book" asp-action="EditBook" asp-route-id="@book.Id">Edit</a></td>
+					<td><a asp-controller="Book" asp-action="DeleteBook" asp-route-id="@book.Id">Delete</a></td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</section>
+

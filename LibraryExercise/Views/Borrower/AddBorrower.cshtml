@@ -1,0 +1,26 @@
+﻿@model LibraryExercise.Models.BorrowerViewModel
+@{
+	ViewData["Title"] = "Add A Borrower";
+}
+<h3 class="borrower-title">ADD a Borrower</h3>
+
+<form asp-controller="Borrower" asp-action="AddBorrower" method="post">
+	<h1>@ViewData["Message"]</h1>
+	<div class="form-group">
+		<label for="Name">Name</label>
+		<input type="text" class="form-control" asp-for="Name" />
+		<span asp-validation-for="Name" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<label for="Email">Borrower Email</label>
+		<input type="email" class="form-control" asp-for="Email" />
+		<span asp-validation-for="Email" class="text-danger"></span>
+	</div>
+	
+	<div class="form-group">
+		<label for="BooksList">Books Available</label>
+		<select asp-for="BooksIds" asp-items="ViewBag.BooksDropdown" multiple class="form-control"></select>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Create</button>
+</form>

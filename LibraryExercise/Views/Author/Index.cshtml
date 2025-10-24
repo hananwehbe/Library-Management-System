@@ -1,0 +1,96 @@
+﻿@model LibraryExercise.Models.AuthorsViewModel
+@{
+	ViewData["Title"] = "Authors Page";
+}
+<h2 class="mt-4 text-center">Authors</h2>
+<form method="get" class="mb-3">
+	<div class="d-flex gap-3">
+
+		<div>
+			<label class="form-label">Search by name</label>
+			<input type="text" name="search" value="@Model.Search" class="form-control"/>
+		</div>
+
+		<div class="align-self-end">
+			<button type="submit" class="btn btn-primary">Search</button>
+		</div>
+	</div>
+</form>
+	
+<section>
+	<h3>Authors Table</h3>
+
+	<div class="mb-3">
+		<a asp-controller="Author" asp-action="AddAuthor" class="btn btn-success" >
+				Add Author
+		</a>
+	</div>
+
+	<table class="AuthorsTable">
+		<thead>
+			<tr>
+				<th>Author ID</th>
+				<th>Name</th>
+				<th>Biography</th>
+				<th>Books</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach(var author in Model.Authors.Items)
+			{
+				<tr>
+					<td>@author.Id</td>
+					<td>@author.Name</td>
+					<td>@author.Biography</td>
+					<td>@string.Join(",", author.Books.Select(a => a.Title))</td>
+					<td><a asp-controller="Author" asp-action="EditAuthor" asp-route-id="@author.Id">Edit</a></td>
+					<td><a asp-controller="Author" asp-action="DeleteAuthor" asp-route-id="@author.Id">Delete</a></td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</section>
+
+
+
+@* Paging *@
+<div class="row">
+	<div class="col-md-6">
+		<nav>
+			<ul class="pagination justify-content-end">
+
+				<li class="page-item @(Model.Authors.PageIndex == 1 ? "disabled" : "")">
+					<a class="page-link text-black" asp-route-pageNumber="1">
+						First
+					</a>
+				</li>
+
+
+				<li class="page-item @(Model.Authors.HasPreviousPage ? "" : "disabled")">
+					<a class="page-link text-black" asp-route-pageNumber="@(Model.Authors.PageIndex - 1)">
+						Previous
+					</a>
+				</li>
+
+				@for (int i = 1; i <= Model.Authors.TotalPages; i++)
+				{
+					<li class="page-item @(Model.Authors.PageIndex == i ? "active" : "")">
+						<a class="page-link text-black" asp-route-pageNumber="@i">@i</a>
+					</li>
+
+				}
+				<li class="page-item @(Model.Authors.HasNextPage ? "" : "disabled")">
+					<a class="page-link text-black" asp-route-pageNumber="@(Model.Authors.PageIndex + 1)">
+						Next
+					</a>
+				</li>
+
+				<li class="page-item @(Model.Authors.PageIndex == Model.Authors.TotalPages ? "disabled" : "")">
+					<a class="page-link text-black" asp-route-pageNumber="@(Model.Authors.TotalPages)">
+						Last
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</div>

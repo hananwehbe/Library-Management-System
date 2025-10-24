@@ -1,0 +1,51 @@
+﻿/*index page*/
+
+.BooksTable {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.BooksTable th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/*book details page*/
+
+.BookDetails-container {
+    border: 2px solid brown;
+    flex-direction: column;
+    margin: 12px;
+}
+.BookDetails-container h3
+{
+    color:chocolate;
+}
+.BookDetailsTable tbody {
+    display: flex;
+    flex-direction: column;
+}
+
+.BookDetailsTable th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+/*adding a book page*/
+.form-title
+{
+    text-align:center;
+    color:brown;
+}
+form
+{
+    max-width: 500px;
+    padding:20px;
+    margin:auto;
+    border:1px solid black;
+}
+form .form-group
+{
+    padding:12px;
+}

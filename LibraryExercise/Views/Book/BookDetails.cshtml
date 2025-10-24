@@ -1,0 +1,61 @@
+﻿@model List<LibraryExercise.Models.BookViewModel>
+
+
+<form id="searchForm" asp-controller="Book" asp-action="SearchBook" method="post">
+    <div>
+        <input type="text" id="searchText" name="searchText" />
+        <button type="button" id="searchBtn">Search</button>
+    </div>
+</form>
+
+<form asp-controller="Book" asp-action="SortBooks" method="get">
+    <select name="sortOption">
+        <option value="Title">Title</option>
+        <option value="Year">Year</option>
+        <option value="Availability">Availability</option>
+        <option value="AuthorsName">Author's Name'</option>
+    </select>
+    <button type="submit">Sort</button>
+</form>
+
+
+
+<div id="searchResults">
+@foreach (var book in Model)
+{
+    <div class="BookDetails-container">
+        <h3>@book.Title</h3>
+        <table class="BookDetailsTable">
+            <tbody>
+                <tr><th>Status:</th><td>@(book.IsAvailable ? "Available" : "Borrowed")</td></tr>
+                <tr><th>Year:</th><td>@book.Year</td></tr>
+                <tr><th>Borrower's Name:</th><td>@(book.Borrower?.Name ?? "No Borrower Yet")</td></tr>
+                <tr><th>Author's Name:<td>@(book.AuthorName)</td></th></tr>
+            </tbody>
+        </table>
+    </div>
+}
+</div>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#searchBtn").click(function(){
+                var searchText = $("#searchText").val();
+
+                $.ajax({
+                    url: '@Url.Action("SearchBook", "Book")',
+                    type: 'POST',
+                    data: { searchText: searchText },
+                    success: function(result){
+                        $("#searchResults").html(result);
+                    },
+                    error: function(){
+                        alert("Error searching books.");
+                    }
+                });
+            });
+        });
+    </script>
+}

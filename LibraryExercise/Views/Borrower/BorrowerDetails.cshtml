@@ -1,0 +1,14 @@
+﻿@model List<LibraryExercise.Models.DisplayBorrowerViewModel>
+
+@foreach (var borrower in Model)
+{
+    <div class="Borrower-container">
+        <h3>@borrower.Name</h3>
+        <table class="BorrowersTable">
+            <tbody>
+                <tr><th>Borrower's Email:</th><td>@borrower.Email</td></tr>
+                <tr><th>Borrowing Books:</th><td>@string.Join(",",@borrower.Book.Select(t => t.Title))</td></tr>
+            </tbody>
+        </table>
+    </div>
+}   
